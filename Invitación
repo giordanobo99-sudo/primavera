@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+<title>Primavera 💛 – G. Bruno</title>
+<style>
+  body{
+    margin:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #1e1e2e, #0b0b12);
+    display:flex; align-items:center; justify-content:center;
+    height:100vh;
+    overflow:hidden;
+    color:#fff;
+  }
+  .card{
+    width:95vw; max-width:460px;
+    background:#ffffff10; 
+    border-radius:20px;
+    box-shadow:0 8px 28px rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    text-align:center; padding:20px;
+    position:relative; 
+    max-height:90vh; overflow-y:auto;
+    animation: fadeIn 1s ease;
+  }
+  @keyframes fadeIn{
+    from{ opacity:0; transform:scale(0.95);}
+    to{ opacity:1; transform:scale(1);}
+  }
+  h1{
+    font-size:1.3rem; color:#ffd966; margin-bottom:10px;
+    text-shadow:0 1px 2px #000;
+    animation: glow 3s linear infinite;
+  }
+  @keyframes glow{
+    0%{color:#ffd966;}
+    50%{color:#ffb347;}
+    100%{color:#ffd966;}
+  }
+  p{
+    font-size:1rem; color:#eee; margin:12px 0;
+    line-height:1.5em;
+  }
+  .firma{
+    margin-top:10px; font-weight:bold; color:#ffcc66;
+  }
+
+  /* Osito animado con corazón */
+  .bear{
+    font-size:70px;
+    animation: wave 2s infinite ease-in-out;
+    display:block;
+    margin:15px auto;
+    position:relative;
+  }
+  .bear::after{
+    content:"❤️";
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-20%);
+    font-size:30px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes wave{
+    0%,100%{ transform:rotate(-5deg);}
+    50%{ transform:rotate(5deg);}
+  }
+  @keyframes pulse{
+    0%,100%{ transform:translate(-50%,-20%) scale(1);}
+    50%{ transform:translate(-50%,-20%) scale(1.3);}
+  }
+
+  /* Botón corazón */
+  .heart-button{
+    width:65px; height:65px;
+    border:none; border-radius:50%;
+    font-size:30px; color:#fff;
+    background:linear-gradient(180deg,#ff4266,#c20b3a);
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(194,11,58,0.4);
+    transition:transform .2s ease, background .3s;
+    margin-top:10px;
+  }
+  .heart-button.playing{
+    background:linear-gradient(180deg,#ff8ab8,#ff547f);
+    transform:scale(1.1);
+  }
+  .note{ font-size:0.8rem; color:#bbb; margin-top:6px; }
+
+  /* Flores amarillas (girasoles) */
+  .flower {
+    position:absolute; top:-10vh; font-size:26px;
+    animation: fall linear forwards;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:0;}
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Las flores amarillas anuncian la primavera 🌻</h1>
+    <span class="bear">🐻</span>
+    <p>
+     En el mes de septiembre,
+cuando el sol se viste de oro,
+te ofrezco estas flores,
+mi más preciado tesoro.
+Sus pétalos amarillos
+son un reflejo de tu ser,
+la luz que irradias,
+la alegría que me haces tener.
+Que cada flor te recuerde
+que eres el sol de mis días,
+la calidez de mi hogar
+y la razón de mis alegrías. <br><br>💕
+    </p>
+    <div class="firma">Con cariño, G. Bruno</div>
+
+    <button id="playHeart" class="heart-button">❤️</button>
+    <div class="note">Si no escuchas, toca el corazón</div>
+  </div>
+
+  <!-- Música: autoplay silencioso -->
+  <audio id="musica" autoplay loop muted preload="auto">
+    <source src="mi_musicaRBD.mp3" type="audio/mpeg">
+    <source src="mi_musicaRBD.ogg" type="audio/ogg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    // Flores cayendo
+    function makeFlower(){
+      const f=document.createElement("div");
+      f.className="flower";
+      f.style.left=Math.random()*90+"vw";
+      f.style.fontSize=(22+Math.random()*20)+"px";
+      f.textContent="🌻"; // girasol
+      const dur=5000+Math.random()*4000;
+      f.style.animationDuration=dur+"ms";
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),dur);
+    }
+    setInterval(makeFlower,800);
+
+    // Música y botón
+    const playHeart=document.getElementById("playHeart");
+    const audio=document.getElementById("musica");
+    let playing=false;
+
+    // Activar sonido al primer clic/tap
+    document.body.addEventListener("click", ()=>{
+      if(audio.muted){
+        audio.muted=false;
+        playHeart.classList.add("playing");
+        playHeart.textContent="💗";
+        playing=true;
+      }
+    }, {once:true});
+
+    // Control manual con botón
+    playHeart.addEventListener("click",()=>{
+      if(!playing){
+        audio.play().then(()=>{
+          audio.muted=false;
+          playHeart.classList.add("playing");
+          playHeart.textContent="💗";
+          playing=true;
+        }).catch(err=>{
+          console.log("Error al reproducir:",err);
+        });
+      } else {
+        audio.pause();
+        playHeart.classList.remove("playing");
+        playHeart.textContent="❤️";
+        playing=false;
+      }
+    });
+  </script>
+</body>
+</html>
